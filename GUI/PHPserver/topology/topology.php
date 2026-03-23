@@ -35,21 +35,19 @@
         </div>
       </nav>
       <?php
-      if ($_GET['run']) {
-        # This code will run if ?run=true is set.
-        exec("cd /home/intsec/InterSecureModel/; xterm -e sudo ./StartSGTopology.sh");
-      }
-      if ($_GET['disconnectDSS1']){
-        exec("sudo ./disconnect_DSS1.sh");
-      }
-      if ($_GET['disconnectDSS2']){
-        exec("sudo ./disconnect_DSS2.sh");
-      }
-      if ($_GET['connectDSS1']){
-        exec("sudo ./connect_DSS1.sh");
-      }
-      if ($_GET['connectDSS2']){
-        exec("sudo ./connect_DSS2.sh");
+      $allowed_actions = ['disconnectDSS1', 'disconnectDSS2', 'connectDSS1', 'connectDSS2'];
+      if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+        $action = $_POST['action'];
+        if (in_array($action, $allowed_actions, true)) {
+          $scripts = [
+            'disconnectDSS1' => __DIR__ . '/disconnect_DSS1.sh',
+            'disconnectDSS2' => __DIR__ . '/disconnect_DSS2.sh',
+            'connectDSS1'    => __DIR__ . '/connect_DSS1.sh',
+            'connectDSS2'    => __DIR__ . '/connect_DSS2.sh',
+          ];
+          $script = escapeshellarg($scripts[$action]);
+          exec("sudo " . $script);
+        }
       }
       ?>
     <div id="container">
@@ -59,16 +57,16 @@
         <div class="card-body">
           <h5 class="card-title">DSS1 Control</h5>
           <p class="card-text">Connection control to the secondary substation 1. </p>
-          <a href="?connectDSS1=true" class="btn btn-primary" id="btn-connect-1">Connect</a>
-          <a href="?disconnectDSS1=true" class="btn btn-primary" id="btn-disconnect-1">Disconnect</a>
+          <form method="POST" style="display:inline"><input type="hidden" name="action" value="connectDSS1"><button type="submit" class="btn btn-primary" id="btn-connect-1">Connect</button></form>
+          <form method="POST" style="display:inline"><input type="hidden" name="action" value="disconnectDSS1"><button type="submit" class="btn btn-primary" id="btn-disconnect-1">Disconnect</button></form>
         </div>
       </div>
       <div class="card col-2" style="width: 18rem;">
         <div class="card-body">
           <h5 class="card-title">DSS2 Control</h5>
           <p class="card-text">Connection control to the secondary substation 2.</p>
-          <a href="?connectDSS2=true" class="btn btn-primary" id="btn-connect-2" disabled>Connect</a>
-          <a href="?disconnectDSS2=true" class="btn btn-primary" id="btn-disconnect-2">Disconnect</a>
+          <form method="POST" style="display:inline"><input type="hidden" name="action" value="connectDSS2"><button type="submit" class="btn btn-primary" id="btn-connect-2">Connect</button></form>
+          <form method="POST" style="display:inline"><input type="hidden" name="action" value="disconnectDSS2"><button type="submit" class="btn btn-primary" id="btn-disconnect-2">Disconnect</button></form>
         </div>
       </div>
     </div>

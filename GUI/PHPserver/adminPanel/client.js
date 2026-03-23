@@ -12,15 +12,15 @@ var auto_refresh = setInterval(
                 response.forEach(function(currentValue,index){
                     if(currentValue==0){
                         document.getElementById(index.toString()).className = "table-danger";
-                        $('#state'+(index+1).toString()).html("Down");
-                        $('#ts1').html("");
-                        $('#ts2').html("");
-                        $('#asdu1').html("");
-                        $('#asdu2').html("");
+                        $('#state'+(index+1).toString()).text("Down");
+                        $('#ts1').text("");
+                        $('#ts2').text("");
+                        $('#asdu1').text("");
+                        $('#asdu2').text("");
                     }
                     else if(currentValue==1){
                         document.getElementById(index.toString()).className = "table-success";
-                        $('#state'+(index+1).toString()).html("Up");
+                        $('#state'+(index+1).toString()).text("Up");
 
                          // update Timestamp
                         $.ajax({
@@ -29,8 +29,8 @@ var auto_refresh = setInterval(
                             dataType: "json"
                         })
                             .done(function( response ) {
-                                $('#ts1').html(response[0]);
-                                $('#ts2').html(response[1]);
+                                $('#ts1').text(response[0]);
+                                $('#ts2').text(response[1]);
                             });
                         //update asdu
                         $.ajax({
@@ -39,18 +39,18 @@ var auto_refresh = setInterval(
                             dataType: "json"
                             })
                             .done(function( response ) {
-                                $('#asdu1').html(response[0]);
-                                $('#asdu2').html(response[1]);
+                                $('#asdu1').text(response[0]);
+                                $('#asdu2').text(response[1]);
                             });
 
                     }
                     else{
                         document.getElementById(index.toString()).className = "table-secondary";
-                        $('#state'+(index+1).toString()).html("No communication");
-                        $('#ts1').html("");
-                        $('#ts2').html("");
-                        $('#asdu1').html("");
-                        $('#asdu2').html("");
+                        $('#state'+(index+1).toString()).text("No communication");
+                        $('#ts1').text("");
+                        $('#ts2').text("");
+                        $('#asdu1').text("");
+                        $('#asdu2').text("");
                     }
                 })
             });

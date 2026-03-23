@@ -104,16 +104,16 @@ def sgsim_startcom_104(self, line):
     net = self.mn   
     info('Starting IEC104 communication... \n')    
     info('Starting DSS1RTU communication... \n')    
-    net.get('DSS1RTU').cmdPrint('xterm -geometry 90x30+10+10 -fa "Monospace" -fs 12 -T "DSS1RTU" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/RTU/;./rtu;bash"&') 
+    net.get('DSS1RTU').cmdPrint('xterm -geometry 90x30+10+10 -fa "Monospace" -fs 12 -T "DSS1RTU" -e "cd ../comlib_dss/sgdevices/RTU/;./rtu;bash"&') 
     time.sleep(0.5)
     info('Starting DSS2RTU communication... \n')    
-    net.get('DSS2RTU').cmdPrint('xterm -geometry 90x30+30+30 -fa "Monospace" -fs 12 -T "DSS2RTU" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/RTU/;./rtu;bash"&') 
+    net.get('DSS2RTU').cmdPrint('xterm -geometry 90x30+30+30 -fa "Monospace" -fs 12 -T "DSS2RTU" -e "cd ../comlib_dss/sgdevices/RTU/;./rtu;bash"&') 
     time.sleep(0.5)
     info('Starting CONTROL communication with DSS1... \n')    
-    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+50+50 -fa "Monospace" -fs 12 -T "CONTROL - DSS1 Monitoring" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/CONTROL/;sleep 1;./control 1.1.1.1;bash"&') 
+    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+50+50 -fa "Monospace" -fs 12 -T "CONTROL - DSS1 Monitoring" -e "cd ../comlib_dss/sgdevices/CONTROL/;sleep 1;./control 1.1.1.1;bash"&') 
     time.sleep(0.5)
     info('Starting CONTROL communication with DSS2... \n')  
-    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+70+70 -fa "Monospace" -fs 12 -T "CONTROL - DSS2 Monitoring" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/CONTROL/;sleep 1;./control 1.1.2.1;bash"&')
+    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+70+70 -fa "Monospace" -fs 12 -T "CONTROL - DSS2 Monitoring" -e "cd ../comlib_dss/sgdevices/CONTROL/;sleep 1;./control 1.1.2.1;bash"&')
     info('IEC104 communication started... \n(Please close all the opened windows before exiting the Mininet.)  \n')   
 
 def sgsim_startperfmon(self, line):
@@ -121,16 +121,16 @@ def sgsim_startperfmon(self, line):
     net = self.mn   
     info('Starting IEC104 communication with performance monitoring... \n')    
     info('Starting DSS1RTU communication... \n')    
-    net.get('DSS1RTU').cmdPrint('xterm -geometry 90x30+10+10 -fa "Monospace" -fs 12 -T "DSS1RTU" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/PERFSEND/;./perfsend;bash"&') 
+    net.get('DSS1RTU').cmdPrint('xterm -geometry 90x30+10+10 -fa "Monospace" -fs 12 -T "DSS1RTU" -e "cd ../comlib_dss/sgdevices/PERFSEND/;./perfsend;bash"&') 
     time.sleep(0.5)
     info('Starting DSS2RTU communication... \n')    
-    net.get('DSS2RTU').cmdPrint('xterm -geometry 90x30+30+30 -fa "Monospace" -fs 12 -T "DSS2RTU" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/PERFSEND/;./perfsend;bash"&') 
+    net.get('DSS2RTU').cmdPrint('xterm -geometry 90x30+30+30 -fa "Monospace" -fs 12 -T "DSS2RTU" -e "cd ../comlib_dss/sgdevices/PERFSEND/;./perfsend;bash"&') 
     time.sleep(0.5)
     info('Starting CONTROL communication with DSS1... \n')    
-    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+50+50 -fa "Monospace" -fs 12 -T "CONTROL - DSS1 Monitoring" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/PERFMON/;sleep 1;./perfmon 1.1.1.1;bash"&') 
+    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+50+50 -fa "Monospace" -fs 12 -T "CONTROL - DSS1 Monitoring" -e "cd ../comlib_dss/sgdevices/PERFMON/;sleep 1;./perfmon 1.1.1.1;bash"&') 
     time.sleep(0.5)
     info('Starting CONTROL communication with DSS2... \n')  
-    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+70+70 -fa "Monospace" -fs 12 -T "CONTROL - DSS2 Monitoring" -e "cd /home/sgsim/SmartGridSim/comlib_dss/sgdevices/PERFMON/;sleep 1;./perfmon 1.1.2.1;bash"&')
+    net.get('CONTROL').cmdPrint('xterm -geometry 90x30+70+70 -fa "Monospace" -fs 12 -T "CONTROL - DSS2 Monitoring" -e "cd ../comlib_dss/sgdevices/PERFMON/;sleep 1;./perfmon 1.1.2.1;bash"&')
     info('IEC104 communication with performance monitoring started... \n(Please close all the opened windows before exiting the Mininet.)  \n')   
 
 def sgsim_attackmirror(self, line):

@@ -69,7 +69,6 @@ int callbackCheckConnection(void *NotUsed, int argc, char **argv,
 gboolean checkConnection(){
 
     sqlite3 *db;
-    sqlite3_stmt *res;
     char *err_msg = 0;
     
     int rc = sqlite3_open(dbPath, &db);
@@ -81,11 +80,10 @@ gboolean checkConnection(){
         return 1;
     }
 
-    char *sql = malloc(64);
-    sprintf(sql,"SELECT dss,state FROM infos");
+    char *sql = "SELECT dss,state FROM infos";
 
     rc = sqlite3_exec(db, sql, callbackCheckConnection, 0, &err_msg);
- 
+
     sqlite3_close(db);
 
     return G_SOURCE_CONTINUE;
@@ -147,7 +145,6 @@ int callbackTimestamp(void *NotUsed, int argc, char **argv,
 gboolean updateTimestamp(){
 
     sqlite3 *db;
-    sqlite3_stmt *res;
     char *err_msg = 0;
     
     int rc = sqlite3_open(dbPath, &db);
@@ -159,8 +156,7 @@ gboolean updateTimestamp(){
         return 0;
     }
 
-    char *sql = malloc(64); 
-    sprintf(sql,"SELECT dss,timestamp FROM infos");
+    char *sql = "SELECT dss,timestamp FROM infos";
 
     rc = sqlite3_exec(db, sql, callbackTimestamp, 0, &err_msg);
     sqlite3_close(db);
@@ -215,7 +211,6 @@ int callbackAsdu(void *NotUsed, int argc, char **argv,
 gboolean updateAsdu(){
 
     sqlite3 *db;
-    sqlite3_stmt *res;
     char *err_msg = 0;
     
     int rc = sqlite3_open(dbPath, &db);
@@ -227,8 +222,7 @@ gboolean updateAsdu(){
         return 0;
     }
 
-    char *sql = malloc(64); 
-    sprintf(sql,"SELECT dss,asdu FROM infos");
+    char *sql = "SELECT dss,asdu FROM infos";
 
     rc = sqlite3_exec(db, sql, callbackAsdu, 0, &err_msg);
     sqlite3_close(db);
